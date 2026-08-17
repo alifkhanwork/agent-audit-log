@@ -1,0 +1,72 @@
+{
+  "name": "@siliconvalleyglobal/agent-audit-log",
+  "version": "0.1.0",
+  "description": "Tamper-evident, structured audit log of AI agent sessions (file operations and shell commands) exportable as a review artifact",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "agent-audit-log": "bin/agent-audit-log.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "npx tsup",
+    "dev": "npx tsup --watch",
+    "test": "npx vitest run",
+    "test:watch": "npx vitest",
+    "typecheck": "npx -p typescript tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build",
+    "pack:dry": "npm pack --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alifkhanwork/agent-audit-log.git"
+  },
+  "homepage": "https://github.com/alifkhanwork/agent-audit-log#readme",
+  "bugs": {
+    "url": "https://github.com/alifkhanwork/agent-audit-log/issues"
+  },
+  "keywords": [
+    "agent-audit-log",
+    "audit-log",
+    "tamper-evident",
+    "hash-chain",
+    "ai-agent-security",
+    "session-recorder",
+    "black-box-recorder",
+    "provenance",
+    "ai",
+    "claude",
+    "gemini",
+    "antigravity",
+    "ai-agent",
+    "developer-tools",
+    "devtools",
+    "testing",
+    "ci-cd"
+  ],
+  "author": "SVG Team",
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "commander": "^12.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.9",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.2",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
